@@ -23,22 +23,41 @@ def flip(idx):
 
 root = tk.Tk()
 root.title("Memory Game")
+root.resizable(False, False)
+root.configure(bg="#2b2b2b", padx=10, pady=10)
 
-names = ['raspberry', 'corn', 'aubergine', 'pumpkin', 'lemon', 
+names = ['raspberry', 'corn', 'aubergine', 'pumpkin', 'lemon',
          'strawberry', 'watermelon', 'orange', 'cucumber', 'carrot']
 cards = names * 2
 random.shuffle(cards)
 
 images = {name: tk.PhotoImage(file=f"images/{name}.png") for name in names}
-card_back = tk.PhotoImage(width=100, height=100)
+
+card_w = max(img.width() for img in images.values())
+card_h = max(img.height() for img in images.values())
+
+card_back = tk.PhotoImage(width=card_w, height=card_h)
+card_back.put("#4a6fa5", to=(0, 0, card_w, card_h))
+card_back.put("#34527d", to=(4, 4, card_w - 4, card_h - 4))
 
 buttons = []
 flipped = []
 matches = 0
 
 for i in range(20):
-    btn = tk.Button(root, image=card_back, command=lambda idx=i: flip(idx))
-    btn.grid(row=i//5, column=i%5)
+    btn = tk.Button(
+        root,
+        image=card_back,
+        width=card_w,
+        height=card_h,
+        bd=0,
+        highlightthickness=0,
+        relief="flat",
+        bg="#2b2b2b",
+        activebackground="#2b2b2b",
+        command=lambda idx=i: flip(idx),
+    )
+    btn.grid(row=i // 5, column=i % 5, padx=4, pady=4)
     buttons.append(btn)
 
 root.mainloop()
